@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+
+const sortedProjects = allProjects.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout title="Projects — 房宇航">
+  <section class="projects-header">
+    <h1>Projects</h1>
+    <p class="meta">正在做的事，从0到1的过程</p>
+  </section>
+
+  <section class="projects-list">
+    {sortedProjects.map((project) => (
+      <PostCard
+        title={project.data.title}
+        pubDate={project.data.pubDate}
+        tags={project.data.tags}
+        excerpt={project.data.excerpt}
+        slug={project.slug}
+        base="projects"
+      />
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .projects-header {
+    padding: 2rem 0 2rem;
+  }
+
+  .projects-header h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .projects-list {
+    margin-top: 1rem;
+  }
+</style>

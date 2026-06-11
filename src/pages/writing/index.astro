@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const allWriting = await getCollection('writing', ({ data }) => {
+  return !data.draft;
+});
+
+const sortedWriting = allWriting.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['认知', '方法论', '产品', '成长'];
+---
+
+<BaseLayout title="Writing — 房宇航">
+  <section class="writing-header">
+    <h1>Writing</h1>
+    <p class="meta">关于认知、方法论、产品和成长的思考</p>
+  </section>
+
+  <nav class="filter">
+    <span class="section-label">分类</span>
+    <div class="filter-links">
+      <a href="/writing" class="filter-link active">全部</a>
+      {categories.map((cat) => (
+        <a href={`/writing?category=${cat}`} class="filter-link">{cat}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="writing-list">
+    {sortedWriting.map((post) => (
+      <PostCard
+        title={post.data.title}
+        pubDate={post.data.pubDate}
+        tags={post.data.tags}
+        category={post.data.category}
+        excerpt={post.data.excerpt}
+        slug={post.slug}
+      />
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .writing-header {
+    padding: 2rem 0 1rem;
+  }
+
+  .writing-header h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .filter {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .filter-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .filter-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.25em 0.5em;
+    border: 1px solid transparent;
+  }
+
+  .filter-link:hover,
+  .filter-link.active {
+    color: var(--fg);
+    border-color: var(--border);
+  }
+
+  .writing-list {
+    margin-top: 1rem;
+  }
+</style>

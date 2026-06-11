@@ -1,0 +1,19 @@
+{
+  "name": "kai-website",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync": "node scripts/sync-from-obsidian.js"
+  },
+  "dependencies": {
+    "astro": "^5.7.10",
+    "@astrojs/vercel": "^8.1.3"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "glob": "^11.0.0"
+  }
+}

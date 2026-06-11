@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const allWriting = await getCollection('writing', ({ data }) => {
+  return !data.draft;
+});
+
+const recentWriting = allWriting
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+
+const allProjects = await getCollection('projects');
+---
+
+<BaseLayout title="房宇航 — 心理学 × 产品 × AI">
+  <section class="hero">
+    <h1>房宇航 / Kai</h1>
+    <p class="hero-sub">心理学大三 × 转行产品经理 × INTJ</p>
+    <p class="hero-desc">
+      记录认知框架、产品方法论和成长轨迹。<br />
+      终局是一人公司。
+    </p>
+  </section>
+
+  <section class="tracks">
+    <div class="section-label">思维轨道</div>
+    <div class="track-grid">
+      <a href="/writing?tag=cognition" class="track-card">
+        <h3>认知</h3>
+        <p>心理学视角的产品思维和AI认知</p>
+      </a>
+      <a href="/writing?tag=methodology" class="track-card">
+        <h3>方法论</h3>
+        <p>做事的框架、工具和实践</p>
+      </a>
+      <a href="/projects" class="track-card">
+        <h3>项目</h3>
+        <p>正在做的事，从0到1的过程</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="recent">
+    <div class="section-label">最近写作</div>
+    <div class="writing-list">
+      {recentWriting.map((post) => (
+        <PostCard
+          title={post.data.title}
+          pubDate={post.data.pubDate}
+          tags={post.data.tags}
+          category={post.data.category}
+          excerpt={post.data.excerpt}
+          slug={post.slug}
+        />
+      ))}
+    </div>
+    {allWriting.length > 5 && (
+      <a href="/writing" class="view-all">查看全部 →</a>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 3rem 0 4rem;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-sub {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  .tracks {
+    margin-bottom: 4rem;
+  }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    margin-top: 0.75rem;
+  }
+
+  .track-card {
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--fg);
+    transition: background 0.15s;
+  }
+
+  .track-card:hover {
+    background: var(--code-bg);
+  }
+
+  .track-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .track-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .recent {
+    margin-bottom: 2rem;
+  }
+
+  .writing-list {
+    margin-top: 0.75rem;
+  }
+
+  .view-all {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 1.75rem;
+    }
+
+    .track-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

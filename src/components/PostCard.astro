@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string;
+  pubDate: Date;
+  tags?: string[];
+  category?: string;
+  excerpt?: string;
+  slug: string;
+  base?: string;
+}
+
+const { title, pubDate, tags = [], category, excerpt, slug, base = 'writing' } = Astro.props;
+
+const dateStr = pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<a href={`/${base}/${slug}`} class="card">
+  <div class="card-header">
+    {category && <span class="section-label">{category}</span>}
+    <time class="meta" datetime={pubDate.toISOString()}>{dateStr}</time>
+  </div>
+  <h3 class="card-title">{title}</h3>
+  {excerpt && <p class="card-excerpt">{excerpt}</p>}
+  {tags.length > 0 && (
+    <div class="card-tags">
+      {tags.map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+  )}
+</a>
+
+<style>
+  .card {
+    display: block;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--fg);
+    transition: background 0.15s;
+  }
+
+  .card:hover {
+    background: transparent;
+  }
+
+  .card:hover .card-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card-excerpt {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+</style>
