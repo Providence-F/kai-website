@@ -33,7 +33,8 @@ export async function GET(request: Request): Promise<Response> {
     const pad = decrypted.charCodeAt(decrypted.length - 1);
     decrypted = decrypted.slice(0, -pad);
     // Extract 16 bytes length + message
-    const msgLen = decrypted.readUInt32BE(0);
+    const decryptedBuf = Buffer.from(decrypted, 'utf8');
+    const msgLen = decryptedBuf.readUInt32BE(0);
     const msg = decrypted.slice(4, 4 + msgLen);
     return new Response(msg, { status: 200 });
   } catch (e) {
@@ -74,7 +75,8 @@ export async function POST(request: Request): Promise<Response> {
     decrypted += decipher.final('utf8');
     const pad = decrypted.charCodeAt(decrypted.length - 1);
     decrypted = decrypted.slice(0, -pad);
-    const msgLen = decrypted.readUInt32BE(0);
+    const decryptedBuf = Buffer.from(decrypted, 'utf8');
+    const msgLen = decryptedBuf.readUInt32BE(0);
     message = decrypted.slice(4, 4 + msgLen);
   } catch {
     return new Response('Decrypt failed', { status: 500 });
